@@ -1,0 +1,6 @@
+| comentario de una línea
+¡ comentario
+  de varias líneas !
+contador _x1 42 0 3.726 0.0 'a' "hola mundo"
+є ʃ 5 ʅ э ¿ ?
+@
