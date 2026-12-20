@@ -50,7 +50,7 @@ No hace falta instalar JFlex ni CUP: sus jars ya vienen en la carpeta `lib/`.
 ## Primera vez: clonar el repo
 
 ```powershell
-git clone https://github.com/USUARIO/REPO.git
+git clone https://github.com/cthompson23/Proyecto1_AnalisisLexico.git
 cd REPO
 git switch lexer-base
 ```
