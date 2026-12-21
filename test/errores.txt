@@ -1,0 +1,13 @@
+007
+00
+00.900
+000.98980
+.8989
+89.87472000000
+98.0
+1variable
+#numero
+'f'
+¡ comentario
+  de varias líneas 
+  sin cerrar

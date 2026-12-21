@@ -6,6 +6,7 @@
  */
 
 import java_cup.runtime.*;
+import java.util.ArrayList;
 
 %%
 %class Lexer
@@ -19,6 +20,14 @@ import java_cup.runtime.*;
       private Symbol symbol(int type) {
         return new Symbol(type, yyline+1, yycolumn+1,yytext());
       }
+
+    // Lista de errores léxicos encontrados (modo pánico)
+      public ArrayList<ErrorLexico> errores = new ArrayList<>();
+
+    // Registra un error con la posición del lexema actual
+      private void error(String descripcion) {
+        errores.add(new ErrorLexico(descripcion, yytext(), yyline + 1, yycolumn + 1));
+    }   
 %}
 
 /*===== Macros =====*/
@@ -53,4 +62,10 @@ ComentarioMultiLinea= "¡"[^!]*"!"
 
 /*Resto de las reglas*/
 
- [^] {/*Reportar error y seguir*/}
+/*===== Errores =====*/
+"0"[0-9]+(\.[0-9]+)?  {error("Número con ceros a la izquierda");}
+0\.0|(0|[1-9][0-9]*)\.[0-9]*0 {error("Flotante terminado en cero");}
+\.[0-9]+    {error("Flotante sin parte entera");}
+([0-9])([a-z]|[A-Z]|[0-9]|[_])* {error("Identificador iniciado en digito");}
+"¡"[^!]*    {error("Comentario multilinea sin cerrar");}
+[^]         {error("Carácter no reconocido");}
