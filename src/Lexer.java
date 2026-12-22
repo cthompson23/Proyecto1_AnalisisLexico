@@ -24,6 +24,7 @@ class Lexer implements java_cup.runtime.Scanner {
 
   // Lexical states.
   public static final int YYINITIAL = 0;
+  public static final int PANICO = 2;
 
   /**
    * ZZ_LEXSTATE[l] is the state in the DFA for the lexical state l
@@ -32,7 +33,7 @@ class Lexer implements java_cup.runtime.Scanner {
    * l is of the form l = 2*k, k a non negative integer
    */
   private static final int ZZ_LEXSTATE[] = {
-     0, 0
+     0,  0,  1, 1
   };
 
   /**
@@ -69,11 +70,11 @@ class Lexer implements java_cup.runtime.Scanner {
   private static final int [] ZZ_CMAP_BLOCKS = zzUnpackcmap_blocks();
 
   private static final String ZZ_CMAP_BLOCKS_PACKED_0 =
-    "\11\0\1\1\1\2\1\0\1\1\1\2\22\0\1\1"+
-    "\1\3\1\4\4\0\1\5\6\0\1\6\1\0\1\7"+
-    "\11\10\5\0\1\11\1\0\32\12\4\0\1\12\1\0"+
-    "\32\12\1\0\1\13\44\0\1\14\35\0\1\15\u01c3\0"+
-    "\1\16\1\0\1\17\307\0\1\20\6\0\1\21\253\0";
+    "\11\0\1\1\1\2\1\0\1\1\1\3\22\0\1\1"+
+    "\1\4\1\5\4\0\1\6\6\0\1\7\1\0\1\10"+
+    "\11\11\5\0\1\12\1\0\32\13\4\0\1\13\1\0"+
+    "\32\13\1\0\1\14\44\0\1\15\35\0\1\16\u01c3\0"+
+    "\1\17\1\0\1\20\307\0\1\21\6\0\1\22\253\0";
 
   private static int [] zzUnpackcmap_blocks() {
     int [] result = new int[1024];
@@ -100,13 +101,13 @@ class Lexer implements java_cup.runtime.Scanner {
   private static final int [] ZZ_ACTION = zzUnpackAction();
 
   private static final String ZZ_ACTION_PACKED_0 =
-    "\1\0\1\1\1\2\3\1\2\3\1\4\1\5\1\2"+
-    "\1\6\1\7\1\10\1\11\1\12\1\13\1\0\1\14"+
-    "\1\0\1\15\1\0\1\16\1\17\1\0\1\2\1\20"+
-    "\1\21\1\0\1\22\1\16";
+    "\2\0\1\1\1\2\1\3\1\4\1\1\2\5\1\6"+
+    "\1\7\1\2\1\10\1\11\1\12\1\13\1\14\1\15"+
+    "\1\16\2\17\1\20\1\4\1\21\1\22\1\23\1\24"+
+    "\1\25\1\2\1\4\1\26\1\27\1\0\1\30\1\24";
 
   private static int [] zzUnpackAction() {
-    int [] result = new int[31];
+    int [] result = new int[35];
     int offset = 0;
     offset = zzUnpackAction(ZZ_ACTION_PACKED_0, offset, result);
     return result;
@@ -131,13 +132,14 @@ class Lexer implements java_cup.runtime.Scanner {
   private static final int [] ZZ_ROWMAP = zzUnpackRowMap();
 
   private static final String ZZ_ROWMAP_PACKED_0 =
-    "\0\0\0\22\0\44\0\66\0\110\0\132\0\154\0\176"+
-    "\0\22\0\220\0\242\0\264\0\22\0\22\0\22\0\22"+
-    "\0\22\0\66\0\22\0\306\0\132\0\330\0\352\0\374"+
-    "\0\u010e\0\22\0\22\0\u010e\0\u0120\0\u010e\0\u0120";
+    "\0\0\0\23\0\46\0\71\0\114\0\137\0\162\0\205"+
+    "\0\230\0\46\0\253\0\276\0\321\0\46\0\46\0\46"+
+    "\0\46\0\46\0\344\0\46\0\367\0\46\0\u010a\0\46"+
+    "\0\162\0\u011d\0\u0130\0\u0143\0\46\0\u0156\0\46\0\u0169"+
+    "\0\u017c\0\u0169\0\u017c";
 
   private static int [] zzUnpackRowMap() {
-    int [] result = new int[31];
+    int [] result = new int[35];
     int offset = 0;
     offset = zzUnpackRowMap(ZZ_ROWMAP_PACKED_0, offset, result);
     return result;
@@ -160,18 +162,21 @@ class Lexer implements java_cup.runtime.Scanner {
   private static final int [] ZZ_TRANS = zzUnpacktrans();
 
   private static final String ZZ_TRANS_PACKED_0 =
-    "\1\2\2\3\1\2\1\4\1\5\1\6\1\7\1\10"+
-    "\1\11\1\12\1\13\1\14\1\15\1\16\1\17\1\20"+
-    "\1\21\23\0\2\3\17\0\2\22\1\0\1\22\1\23"+
-    "\15\22\2\24\1\0\2\24\1\0\14\24\7\0\2\25"+
-    "\17\0\1\26\2\27\1\0\1\30\15\0\1\31\2\10"+
-    "\1\0\1\30\16\0\2\12\1\0\1\12\7\0\2\13"+
-    "\1\0\17\13\3\14\1\32\16\14\5\0\1\33\23\0"+
-    "\2\34\17\0\1\35\2\27\1\0\1\30\16\0\2\30"+
-    "\1\0\1\30\16\0\1\36\1\34\20\0\2\37\11\0";
+    "\1\3\3\4\1\3\1\5\1\6\1\7\1\10\1\11"+
+    "\1\12\1\13\1\14\1\15\1\16\1\17\1\20\1\21"+
+    "\1\22\2\23\1\24\1\25\17\23\24\0\3\4\17\0"+
+    "\2\5\2\0\1\5\1\26\15\5\2\27\2\0\2\27"+
+    "\1\30\14\27\10\0\2\31\20\0\1\32\2\33\1\0"+
+    "\1\34\16\0\1\32\2\11\1\0\1\34\17\0\2\13"+
+    "\1\0\1\13\7\0\2\14\2\0\17\14\4\15\1\35"+
+    "\16\15\2\23\2\0\17\23\2\0\1\24\20\0\2\36"+
+    "\2\0\2\36\1\37\14\36\10\0\2\40\20\0\1\41"+
+    "\2\33\1\0\1\34\17\0\2\34\1\0\1\34\7\0"+
+    "\2\36\2\0\2\36\1\30\14\36\10\0\1\42\1\40"+
+    "\21\0\2\43\11\0";
 
   private static int [] zzUnpacktrans() {
-    int [] result = new int[306];
+    int [] result = new int[399];
     int offset = 0;
     offset = zzUnpacktrans(ZZ_TRANS_PACKED_0, offset, result);
     return result;
@@ -214,12 +219,12 @@ class Lexer implements java_cup.runtime.Scanner {
   private static final int [] ZZ_ATTRIBUTE = zzUnpackAttribute();
 
   private static final String ZZ_ATTRIBUTE_PACKED_0 =
-    "\1\0\1\11\6\1\1\11\3\1\5\11\1\0\1\11"+
-    "\1\0\1\1\1\0\2\1\1\0\2\11\1\1\1\0"+
-    "\2\1";
+    "\2\0\1\11\6\1\1\11\3\1\5\11\1\1\1\11"+
+    "\1\1\1\11\1\1\1\11\4\1\1\11\1\1\1\11"+
+    "\1\1\1\0\2\1";
 
   private static int [] zzUnpackAttribute() {
-    int [] result = new int[31];
+    int [] result = new int[35];
     int offset = 0;
     offset = zzUnpackAttribute(ZZ_ATTRIBUTE_PACKED_0, offset, result);
     return result;
@@ -307,6 +312,7 @@ class Lexer implements java_cup.runtime.Scanner {
     // Registra un error con la posición del lexema actual
       private void error(String descripcion) {
         errores.add(new ErrorLexico(descripcion, yytext(), yyline + 1, yycolumn + 1));
+        yybegin(PANICO); //ignora el resto de la linea
     }   
 
 
@@ -737,92 +743,122 @@ class Lexer implements java_cup.runtime.Scanner {
             { error("Carácter no reconocido");
             }
           // fall through
-          case 19: break;
+          case 25: break;
           case 2:
             { /* se ignora */
             }
           // fall through
-          case 20: break;
-          case 3:
-            { return symbol(sym.L_ENTERO);
-            }
-          // fall through
-          case 21: break;
-          case 4:
-            { return symbol(sym.BLOQUE_CIERRA);
-            }
-          // fall through
-          case 22: break;
-          case 5:
-            { return symbol(sym.ID);
-            }
-          // fall through
-          case 23: break;
-          case 6:
-            { error("Comentario multilinea sin cerrar");
-            }
-          // fall through
-          case 24: break;
-          case 7:
-            { return symbol(sym.BLOQUE_ABRE);
-            }
-          // fall through
-          case 25: break;
-          case 8:
-            { return symbol(sym.INDICE_ABRE);
-            }
-          // fall through
           case 26: break;
-          case 9:
-            { return symbol(sym.INDICE_CIERRA);
+          case 3:
+            { error("String sin cerrar");
             }
           // fall through
           case 27: break;
-          case 10:
-            { return symbol(sym.PAR_CIERRA);
+          case 4:
+            { error("Char sin cerrar");
             }
           // fall through
           case 28: break;
-          case 11:
-            { return symbol(sym.PAR_ABRE);
+          case 5:
+            { return symbol(sym.L_ENTERO);
             }
           // fall through
           case 29: break;
-          case 12:
-            { return symbol(sym.L_STRING);
+          case 6:
+            { return symbol(sym.BLOQUE_CIERRA);
             }
           // fall through
           case 30: break;
-          case 13:
-            { error("Flotante sin parte entera");
+          case 7:
+            { return symbol(sym.ID);
             }
           // fall through
           case 31: break;
-          case 14:
-            { error("Número con ceros a la izquierda");
+          case 8:
+            { error("Comentario multilinea sin cerrar");
             }
           // fall through
           case 32: break;
-          case 15:
-            { error("Identificador iniciado en digito");
+          case 9:
+            { return symbol(sym.BLOQUE_ABRE);
             }
           // fall through
           case 33: break;
-          case 16:
-            { return symbol(sym.L_CHAR);
+          case 10:
+            { return symbol(sym.INDICE_ABRE);
             }
           // fall through
           case 34: break;
-          case 17:
-            { return symbol(sym.L_FLOTANTE);
+          case 11:
+            { return symbol(sym.INDICE_CIERRA);
             }
           // fall through
           case 35: break;
-          case 18:
-            { error("Flotante terminado en cero");
+          case 12:
+            { return symbol(sym.PAR_CIERRA);
             }
           // fall through
           case 36: break;
+          case 13:
+            { return symbol(sym.PAR_ABRE);
+            }
+          // fall through
+          case 37: break;
+          case 14:
+            { /* se descarta */
+            }
+          // fall through
+          case 38: break;
+          case 15:
+            { yybegin(YYINITIAL);
+            }
+          // fall through
+          case 39: break;
+          case 16:
+            { return symbol(sym.L_STRING);
+            }
+          // fall through
+          case 40: break;
+          case 17:
+            { error("Char debe tener exactamente un carácter");
+            }
+          // fall through
+          case 41: break;
+          case 18:
+            { error("Flotante sin parte entera");
+            }
+          // fall through
+          case 42: break;
+          case 19:
+            { error("Flotante sin parte decimal");
+            }
+          // fall through
+          case 43: break;
+          case 20:
+            { error("Número con ceros a la izquierda");
+            }
+          // fall through
+          case 44: break;
+          case 21:
+            { error("Identificador iniciado en digito");
+            }
+          // fall through
+          case 45: break;
+          case 22:
+            { return symbol(sym.L_CHAR);
+            }
+          // fall through
+          case 46: break;
+          case 23:
+            { return symbol(sym.L_FLOTANTE);
+            }
+          // fall through
+          case 47: break;
+          case 24:
+            { error("Flotante terminado en ceros innecesarios");
+            }
+          // fall through
+          case 48: break;
           default:
             zzScanError(ZZ_NO_MATCH);
         }

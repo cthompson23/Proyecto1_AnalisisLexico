@@ -19,6 +19,6 @@ public class ErrorLexico {
     @Override
     public String toString() {
         return "Error léxico en línea " + linea + ", columna " + columna
-                + ": " + descripcion + " '" + lexema + "'";
+                + ": " + descripcion  + " " + lexema;
     }
 }
