@@ -1,0 +1,17 @@
+007
+00
+00.900
+000.98980
+.8989
+89.87472000000
+98.00
+1variable
+9 = 9
+.987
+5.
+'hola' "mundo"
+'c
+"String sin cerrar
+¡ comentario
+  de varias líneas 
+  sin cerrar

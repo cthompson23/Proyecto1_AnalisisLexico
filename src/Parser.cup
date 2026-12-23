@@ -1,0 +1,12 @@
+/*lista de tokens
+Por ahora solo declara los terminales para generar la clase sym.
+ */
+
+terminal ID;
+terminal L_ENTERO, L_FLOTANTE, L_CHAR, L_STRING;
+terminal PAR_ABRE, PAR_CIERRA, INDICE_ABRE, INDICE_CIERRA, BLOQUE_ABRE, BLOQUE_CIERRA;
+
+/*Producción temporal para que el .cup genere el sym.java*/
+non terminal inicio;
+start with inicio;
+inicio ::= ;
