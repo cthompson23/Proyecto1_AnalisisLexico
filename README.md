@@ -1,4 +1,4 @@
-# Proyecto 1 – Análisis Léxico
+# Proyecto 1 - Análisis Léxico
 
 Compiladores e Intérpretes · TEC · Verano 2026
 
@@ -52,10 +52,7 @@ No hace falta instalar JFlex ni CUP: sus jars ya vienen en la carpeta `lib/`.
 ```powershell
 git clone https://github.com/cthompson23/Proyecto1_AnalisisLexico.git
 cd REPO
-git switch lexer-base
 ```
-
-> Al clonar quedas en `main`. El avance del lexer está en la rama `lexer-base`.
 
 En VS Code abre **esta carpeta** directamente (*File → Open Folder*), no una carpeta de más arriba.
 
@@ -70,7 +67,7 @@ javac -encoding UTF-8 -cp lib\java-cup-runtime-11b.jar -d bin src\*.java
 java -cp "bin;lib\java-cup-runtime-11b.jar" Main
 ```
 
-Por ahora el `Main` lee `test/test1.txt` e imprime los tokens en consola (tipo, lexema, línea y columna).
+En el `Main` se indican los archivos que desee leer. Para este pryecto se usan `test/tokens_validos.txt` y `test/errores.txt` como archivos de entrada. La salida se imprime dentro de los archivos  `test/tokens_resultado.txt` y `test/errores_resultado.txt`
 
 ### Si cambias `Lexer.flex` o `Parser.cup`
 
@@ -80,11 +77,44 @@ Primero hay que regenerar los archivos `.java`, y luego compilar y ejecutar de n
 .\generar.bat
 ```
 
-Al terminar pide presionar una tecla. Revisa que en `src/` se hayan actualizado `Lexer.java`, `sym.java` y `parser.java`.
-
 > **Importante:** cada token nuevo que uses en el `.flex` (`sym.ALGO`) también se tiene que declarar como `terminal` en el `Parser.cup`. Si no, no compila.
 
 ---
+
+## Tokens reconocidos
+| Categoría | Lexemas |
+|---|---|
+| Variables | `glob`, `loc` |
+| Funciones y main | `gift`, `navidad`, `coal`, `return` |
+| Control | `if`, `elif`, `else`, `switch`, `case`, `default`, `loop`, `exit`, `when`, `end`, `break` |
+| Entrada / salida | `show`, `get` |
+| Tipos | `int`, `float`, `bool`, `char`, `string` |
+| Literales | enteros (`0`, `42`), flotantes (`12.0`, `3.726`), char (`'a'`), string (`"hola"`), booleanos (`true`, `false`) |
+| Identificadores | `[a-zA-Z_][a-zA-Z0-9_]*` |
+| Aritméticos | `+`, `-`, `*`, `/`, `//`, `mod`, `pot`, `++`, `--` |
+| Relacionales | `<`, `<=`, `>`, `>=`, `==`, `!=` |
+| Lógicos | `λ` (and), `θ` (or), `Σ` (not) |
+| Agrupación | `є э` (paréntesis), `ʃ ʅ` (índices), `¿ ?` (bloques) |
+| Otros | `Ͱ` (asignación), `»` (fin de sentencia), `,` (coma) |
+| Ignorados | espacios, comentarios `!..¡` |
+
+Los lexemas que el enunciado no especifica (tipos, booleanos, relacionales, `case`/`default`) son los de lenguajes conocidos, por indicación del profesor.
+
+## Errores léxicos
+
+| Error | Ejemplo |
+|---|---|
+| Número con ceros a la izquierda | `007`, `000.9898` |
+| Flotante con ceros innecesarios al final | `12.00`, `6.91200` |
+| Flotante sin parte entera | `.5` |
+| Identificador iniciado en dígito | `9abc` |
+| String sin cerrar | `"hola` |
+| Char inválido / sin cerrar | `''`, `'ab'`, `'a` |
+| Comentario multilínea sin cerrar | `¡ ...` |
+| Carácter no reconocido | `@`, `#` |
+
+**Modo pánico:** al encontrar un error, se registra y se descarta el resto de la línea; el análisis continúa en la línea siguiente.
+
 
 ## Problemas comunes
 
@@ -94,18 +124,3 @@ Al terminar pide presionar una tecla. Revisa que en `src/` se hayan actualizado 
 | `cannot find symbol ... sym` al compilar | Falta `src/sym.java`: corre `.\generar.bat` |
 
 Todos los archivos (`.flex`, `.cup`, `.java`, pruebas) deben estar guardados en **UTF-8** (se ve abajo a la derecha en VS Code).
-
-
-## Estado actual
-
-**Hecho**
-- Identificadores, enteros (sin ceros a la izquierda), flotantes (sin ceros al final, excepto `0.0`), char (`'a'`) y string (`"hola"`, sin escapes)
-- Espacios y comentarios `|` y `¡ ... !` (se ignoran)
-- Símbolos de agrupación `є э`, `ʃ ʅ`, `¿ ?`
-- Línea y columna de cada token (empiezan en 1)
-
-**Pendiente**
-- Operadores aritméticos, relacionales y lógicos, `Ͱ`, `»` y la coma
-- Reglas de error: `007`, `6.91200`, string sin cerrar, comentario sin cerrar, char inválido y carácter no reconocido (modo pánico)
-- Escribir los tokens y los errores en un archivo (UTF-8)
-- Confirmar con el profesor si `5.0` es un flotante válido
