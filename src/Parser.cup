@@ -1,6 +1,12 @@
-/*lista de tokens
-Por ahora solo declara los terminales para generar la clase sym.
- */
+/* Parser.cup
+ * Objetivo: declarar los terminales (tokens) del lenguaje para que CUP
+ *           genere la clase sym, usada por el lexer.
+ * Entradas: ninguna (CUP lo procesa desde generar.bat).
+ * Salidas: sym.java (una constante por terminal) y parser.java.
+ * Restricciones: todo token usado en Lexer.flex debe declararse aquí.
+ *           La producción "inicio ::= ;" es temporal: solo existe porque
+ *           CUP exige una gramática. La gramática real es del proyecto 2.
+*/
 
 terminal ID;
 terminal L_ENTERO, L_FLOTANTE, L_CHAR, L_STRING;

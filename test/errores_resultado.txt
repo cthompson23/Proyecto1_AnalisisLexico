@@ -53,4 +53,7 @@ Error léxico en línea 7, columna 14: Char debe tener exactamente un carácter 
 Error léxico en línea 8, columna 14: Char debe tener exactamente un carácter ''
 Error léxico en línea 9, columna 14: Char sin cerrar 'x »
 Error léxico en línea 10, columna 15: Carácter no reconocido @
-Error léxico en línea 12, columna 1: Comentario multilinea sin cerrar ¡ comentario sin cerrar
+Error léxico en línea 12, columna 1: Carácter no reconocido =
+Error léxico en línea 13, columna 1: Identificador iniciado en digito 1variable
+Error léxico en línea 14, columna 1: Flotante sin parte decimal 98.
+Error léxico en línea 15, columna 1: Comentario multilinea sin cerrar ¡ comentario sin cerrar
