@@ -1,0 +1,56 @@
+V_LOCAL  loc  línea 1, columna 1
+INT  int  línea 1, columna 5
+ID  a  línea 1, columna 9
+ASIGNACION  Ͱ  línea 1, columna 11
+V_LOCAL  loc  línea 2, columna 1
+FLOAT  float  línea 2, columna 5
+ID  b  línea 2, columna 11
+ASIGNACION  Ͱ  línea 2, columna 13
+V_LOCAL  loc  línea 3, columna 1
+FLOAT  float  línea 3, columna 5
+ID  c  línea 3, columna 11
+ASIGNACION  Ͱ  línea 3, columna 13
+V_LOCAL  loc  línea 4, columna 1
+FLOAT  float  línea 4, columna 5
+ID  d  línea 4, columna 11
+ASIGNACION  Ͱ  línea 4, columna 13
+V_LOCAL  loc  línea 5, columna 1
+INT  int  línea 5, columna 5
+V_LOCAL  loc  línea 6, columna 1
+STRING  string  línea 6, columna 5
+ID  s  línea 6, columna 12
+ASIGNACION  Ͱ  línea 6, columna 14
+V_LOCAL  loc  línea 7, columna 1
+CHAR  char  línea 7, columna 5
+ID  e  línea 7, columna 10
+ASIGNACION  Ͱ  línea 7, columna 12
+V_LOCAL  loc  línea 8, columna 1
+CHAR  char  línea 8, columna 5
+ID  f  línea 8, columna 10
+ASIGNACION  Ͱ  línea 8, columna 12
+V_LOCAL  loc  línea 9, columna 1
+CHAR  char  línea 9, columna 5
+ID  g  línea 9, columna 10
+ASIGNACION  Ͱ  línea 9, columna 12
+V_LOCAL  loc  línea 10, columna 1
+INT  int  línea 10, columna 5
+ID  h  línea 10, columna 9
+ASIGNACION  Ͱ  línea 10, columna 11
+L_ENTERO  5  línea 10, columna 13
+V_GLOBAL  glob  línea 11, columna 1
+INT  int  línea 11, columna 6
+ID  bien  línea 11, columna 10
+ASIGNACION  Ͱ  línea 11, columna 15
+L_ENTERO  42  línea 11, columna 17
+FIN  »  línea 11, columna 20
+Error léxico en línea 1, columna 13: Número con ceros a la izquierda 007
+Error léxico en línea 2, columna 15: Flotante terminado en ceros innecesarios 6.91200
+Error léxico en línea 3, columna 15: Flotante terminado en ceros innecesarios 12.00
+Error léxico en línea 4, columna 15: Flotante sin parte entera .5
+Error léxico en línea 5, columna 9: Identificador iniciado en digito 9abc
+Error léxico en línea 6, columna 16: String sin cerrar "sin cerrar
+Error léxico en línea 7, columna 14: Char debe tener exactamente un carácter 'ab'
+Error léxico en línea 8, columna 14: Char debe tener exactamente un carácter ''
+Error léxico en línea 9, columna 14: Char sin cerrar 'x »
+Error léxico en línea 10, columna 15: Carácter no reconocido @
+Error léxico en línea 12, columna 1: Comentario multilinea sin cerrar ¡ comentario sin cerrar

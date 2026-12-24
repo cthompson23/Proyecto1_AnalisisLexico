@@ -5,6 +5,16 @@ Por ahora solo declara los terminales para generar la clase sym.
 terminal ID;
 terminal L_ENTERO, L_FLOTANTE, L_CHAR, L_STRING;
 terminal PAR_ABRE, PAR_CIERRA, INDICE_ABRE, INDICE_CIERRA, BLOQUE_ABRE, BLOQUE_CIERRA;
+terminal INT, FLOAT, BOOLEAN, CHAR, STRING;
+terminal L_BOOL;
+terminal CASE, DEFAULT;
+terminal MENOR, MENOR_IGUAL, MAYOR, MAYOR_IGUAL, IGUAL, DIFERENTE;
+terminal V_GLOBAL, V_LOCAL, GIFT, NAVIDAD, COAL;
+terminal IF, ELIF, ELSE, SWITCH, LOOP, EXIT, WHEN, END, RETURN, BREAK;
+terminal SHOW, GET;
+terminal SUMA, RESTA, MULTIPLICACION, DIV_ENTERA, DIV_DECIMAL, MODULO, POTENCIA, INCREMENTO, DECREMENTO;
+terminal  CONJUNCION,DISYUNCION, NEGACION;
+terminal ASIGNACION, FIN, COMA;
 
 /*Producción temporal para que el .cup genere el sym.java*/
 non terminal inicio;

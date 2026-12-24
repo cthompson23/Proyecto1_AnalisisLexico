@@ -6,19 +6,65 @@
 /** CUP generated class containing symbol constants. */
 public class sym {
   /* terminals */
-  public static final int L_CHAR = 5;
-  public static final int INDICE_CIERRA = 10;
-  public static final int L_ENTERO = 3;
-  public static final int INDICE_ABRE = 9;
-  public static final int PAR_CIERRA = 8;
+  public static final int SHOW = 42;
+  public static final int WHEN = 38;
   public static final int L_STRING = 6;
-  public static final int EOF = 0;
-  public static final int BLOQUE_ABRE = 11;
-  public static final int PAR_ABRE = 7;
-  public static final int BLOQUE_CIERRA = 12;
-  public static final int ID = 2;
+  public static final int V_LOCAL = 28;
+  public static final int CHAR = 16;
+  public static final int INDICE_ABRE = 9;
+  public static final int CASE = 19;
+  public static final int DIFERENTE = 26;
+  public static final int RESTA = 45;
+  public static final int INDICE_CIERRA = 10;
+  public static final int INT = 13;
   public static final int L_FLOTANTE = 4;
+  public static final int FIN = 57;
+  public static final int PAR_ABRE = 7;
+  public static final int IGUAL = 25;
+  public static final int L_CHAR = 5;
+  public static final int L_ENTERO = 3;
+  public static final int COAL = 31;
+  public static final int BLOQUE_CIERRA = 12;
+  public static final int GET = 43;
+  public static final int NAVIDAD = 30;
+  public static final int INCREMENTO = 51;
+  public static final int DIV_DECIMAL = 48;
+  public static final int SUMA = 44;
+  public static final int EXIT = 37;
+  public static final int LOOP = 36;
+  public static final int IF = 32;
+  public static final int ID = 2;
+  public static final int EOF = 0;
+  public static final int BOOLEAN = 15;
+  public static final int DIV_ENTERA = 47;
+  public static final int RETURN = 40;
+  public static final int DECREMENTO = 52;
   public static final int error = 1;
+  public static final int COMA = 58;
+  public static final int NEGACION = 55;
+  public static final int MODULO = 49;
+  public static final int MENOR = 21;
+  public static final int L_BOOL = 18;
+  public static final int V_GLOBAL = 27;
+  public static final int BREAK = 41;
+  public static final int ASIGNACION = 56;
+  public static final int SWITCH = 35;
+  public static final int MAYOR = 23;
+  public static final int POTENCIA = 50;
+  public static final int ELSE = 34;
+  public static final int DEFAULT = 20;
+  public static final int MAYOR_IGUAL = 24;
+  public static final int FLOAT = 14;
+  public static final int CONJUNCION = 53;
+  public static final int END = 39;
+  public static final int STRING = 17;
+  public static final int DISYUNCION = 54;
+  public static final int MENOR_IGUAL = 22;
+  public static final int PAR_CIERRA = 8;
+  public static final int GIFT = 29;
+  public static final int ELIF = 33;
+  public static final int MULTIPLICACION = 46;
+  public static final int BLOQUE_ABRE = 11;
   public static final String[] terminalNames = new String[] {
   "EOF",
   "error",
@@ -32,7 +78,53 @@ public class sym {
   "INDICE_ABRE",
   "INDICE_CIERRA",
   "BLOQUE_ABRE",
-  "BLOQUE_CIERRA"
+  "BLOQUE_CIERRA",
+  "INT",
+  "FLOAT",
+  "BOOLEAN",
+  "CHAR",
+  "STRING",
+  "L_BOOL",
+  "CASE",
+  "DEFAULT",
+  "MENOR",
+  "MENOR_IGUAL",
+  "MAYOR",
+  "MAYOR_IGUAL",
+  "IGUAL",
+  "DIFERENTE",
+  "V_GLOBAL",
+  "V_LOCAL",
+  "GIFT",
+  "NAVIDAD",
+  "COAL",
+  "IF",
+  "ELIF",
+  "ELSE",
+  "SWITCH",
+  "LOOP",
+  "EXIT",
+  "WHEN",
+  "END",
+  "RETURN",
+  "BREAK",
+  "SHOW",
+  "GET",
+  "SUMA",
+  "RESTA",
+  "MULTIPLICACION",
+  "DIV_ENTERA",
+  "DIV_DECIMAL",
+  "MODULO",
+  "POTENCIA",
+  "INCREMENTO",
+  "DECREMENTO",
+  "CONJUNCION",
+  "DISYUNCION",
+  "NEGACION",
+  "ASIGNACION",
+  "FIN",
+  "COMA"
   };
 }
 
