@@ -9,9 +9,9 @@ import java_cup.runtime.Symbol;
 
 public class Main {
     public static void main(String[] args) throws Exception {
-        Lexer lexer = new Lexer(new FileReader("test/errores.txt", java.nio.charset.StandardCharsets.UTF_8));
+        Lexer lexer = new Lexer(new FileReader("test/tokens_validos.txt", java.nio.charset.StandardCharsets.UTF_8));
 
-        try (PrintWriter salida = new PrintWriter("test/tokens.txt", StandardCharsets.UTF_8)) {
+        try (PrintWriter salida = new PrintWriter("test/tokens_resultado.txt", StandardCharsets.UTF_8)) {
 
             Symbol token = lexer.next_token();
 
@@ -30,6 +30,6 @@ public class Main {
             }
         }
 
-        System.out.println("Resultados guardados en test/tokens.txt");
+        System.out.println("Resultados guardados en test/tokens_resultado.txt");
     }
 }

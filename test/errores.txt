@@ -1,17 +1,15 @@
-007
-00
-00.900
-000.98980
-.8989
-89.87472000000
-98.00
+loc int a Ͱ 007 » show a »
+loc float b Ͱ 6.91200 »
+loc float c Ͱ 12.00 »
+loc float d Ͱ .5 »
+loc int 9abc Ͱ 1 »
+loc string s Ͱ "sin cerrar
+loc char e Ͱ 'ab' »
+loc char f Ͱ '' »
+loc char g Ͱ 'x »
+loc int h Ͱ 5 @ 3 »
+glob int bien Ͱ 42 »
+=
 1variable
-9 = 9
-.987
-5.
-'hola' "mundo"
-'c
-"String sin cerrar
-¡ comentario
-  de varias líneas 
-  sin cerrar
+98.
+¡ comentario sin cerrar

@@ -1,0 +1,35 @@
+| Prueba con todos los tokens del lenguaje
+¡ comentario
+  de varias líneas !
+glob int contador Ͱ 0 »
+glob float ʃ2ʅʃ3ʅ matriz Ͱ ¿ ¿1.5, 2.0, 3.25?, ¿4.0, 0.0, 6.75? ? »
+
+gift int sumar є int a, int b э ¿
+    return a + b »
+?
+
+coal navidad є э ¿
+    loc char letra Ͱ 'x' »
+    loc string saludo Ͱ "hola mundo" »
+    loc bool listo Ͱ true »
+    loc bool fin Ͱ false »
+    loc int n Ͱ 10 mod 3 »
+    n Ͱ 2 pot 3 - 4 * 5 / 2 // 1 »
+    ++contador »
+    --contador »
+    if є ʃnʅ < ʃ5ʅ э ¿ show saludo » ?
+    elif є ʃnʅ <= ʃ5ʅ э ¿ show n » ?
+    else ¿ show listo » ?
+    if є єʃnʅ > ʃ1ʅэ λ єʃnʅ >= ʃ1ʅэ э ¿ break » ?
+    if є єʃnʅ == ʃ1ʅэ θ єʃnʅ != ʃ2ʅэ э ¿ get n » ?
+    listo Ͱ Σ є fin э »
+    switch є n э ¿
+        case 1 ¿ show 1 » ?
+        default ¿ show 0 » ?
+    ?
+    loop
+        exit when є ʃnʅ > ʃ0ʅ э »
+    end loop »
+    n Ͱ sumar є 1, -2 э »
+    return 0 »
+?
