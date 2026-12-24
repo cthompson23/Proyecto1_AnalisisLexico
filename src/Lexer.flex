@@ -43,6 +43,36 @@ ComentarioLinea= "|"[^\r\n]*
 ComentarioMultiLinea= "¡"[^!]*"!"
 %%
 
+/*===== Palabras reservadas =====*/
+"loc"       {return symbol(sym.V_LOCAL);}
+"glob"      {return symbol(sym.V_GLOBAL);}
+"mod"       {return symbol(sym.MODULO);}
+"pot"       {return symbol(sym.POTENCIA);}
+"if"        {return symbol(sym.IF);}
+"else"      {return symbol(sym.ELSE);}
+"elif"      {return symbol(sym.ELIF);}
+"loop"      {return symbol(sym.LOOP);}
+"switch"    {return symbol(sym.SWITCH);}
+"return"    {return symbol(sym.RETURN);}
+"break"     {return symbol(sym.BREAK);}
+"show"      {return symbol(sym.SHOW);}
+"get"       {return symbol(sym.GET);}
+"gift"      {return symbol(sym.GIFT);}
+"navidad"   {return symbol(sym.NAVIDAD);}
+"end"       {return symbol(sym.END);}
+"coal"      {return symbol(sym.COAL);}
+"exit"      {return symbol(sym.EXIT);}
+"when"      {return symbol(sym.WHEN);}
+"int"       {return symbol(sym.INT);}
+"float"     {return symbol(sym.FLOAT);}
+"bool"      {return symbol(sym.BOOLEAN);}
+"char"      {return symbol(sym.CHAR);}
+"string"    {return symbol(sym.STRING);}
+"True"      {return symbol(sym.L_BOOL);}
+"False"     {return symbol(sym.L_BOOL);}
+"case"      {return symbol(sym.CASE);}
+"default"   {return symbol(sym.DEFAULT);}
+
 {Identificador}   { return symbol(sym.ID); }
 {Flotante}  {return symbol(sym.L_FLOTANTE);}
 {Entero}    {return symbol(sym.L_ENTERO);}
@@ -62,7 +92,30 @@ ComentarioMultiLinea= "¡"[^!]*"!"
 "¿"         {return symbol(sym.BLOQUE_ABRE);}
 "?"         {return symbol(sym.BLOQUE_CIERRA);}
 
-/*Resto de las reglas*/
+/* ===== Operadores =====*/
+"++"        {return symbol(sym.INCREMENTO);}
+"--"        {return symbol(sym.DECREMENTO);}
+"+"         {return symbol(sym.SUMA);}
+"-"         {return symbol(sym.RESTA);}
+"*"         {return symbol(sym.MULTIPLICACION);}
+"//"        {return symbol(sym.DIV_ENTERA);}
+"/"         {return symbol(sym.DIV_DECIMAL);}
+"λ"         {return symbol(sym.CONJUNCION);}
+"θ"         {return symbol(sym.DISYUNCION);}
+"Σ"         {return symbol(sym.NEGACION);}
+
+/*===== Relacionales =====*/
+"<="        {return symbol(sym.MENOR_IGUAL);}
+">="        {return symbol(sym.MAYOR_IGUAL);}
+"=="        {return symbol(sym.IGUAL);}
+"!="        {return symbol(sym.DIFERENTE);}
+"<"         {return symbol(sym.MENOR);}
+">"         {return symbol(sym.MAYOR);}
+
+/* ===== OTROS =====*/
+"Ͱ"         {return symbol(sym.ASIGNACION);}
+"»"         {return symbol(sym.FIN);}
+","         {return symbol(sym.COMA);}
 
 <PANICO> [^\r\n]+       { /* se descarta */ }
 <PANICO> \r\n|\r|\n     { yybegin(YYINITIAL); }   // la nueva línea vuelve al estado normal
