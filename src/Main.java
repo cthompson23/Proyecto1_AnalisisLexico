@@ -1,6 +1,9 @@
-//Programa principal que ejecuta el lexer y el parser
-//Lee el archivo fuente, le pide tokens al lexer hasta llegar al final y los escribe en un archivo
-
+/* Main.java
+ * Objetivo: Programa principal que ejecuta el lexer y el parser
+ * Entradas: archivo fuente
+ * Salida: archivo con los tokens y errores léxicos encontrados
+ * Restricciones: el archivo fuente debe estar en UTF-8 y el lexer debe estar implementado correctamente
+ */
 import java.io.FileReader;
 import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
@@ -9,9 +12,9 @@ import java_cup.runtime.Symbol;
 
 public class Main {
     public static void main(String[] args) throws Exception {
-        Lexer lexer = new Lexer(new FileReader("test/tokens_validos.txt", java.nio.charset.StandardCharsets.UTF_8));
+        Lexer lexer = new Lexer(new FileReader("test/errores.txt", java.nio.charset.StandardCharsets.UTF_8));
 
-        try (PrintWriter salida = new PrintWriter("test/tokens_resultado.txt", StandardCharsets.UTF_8)) {
+        try (PrintWriter salida = new PrintWriter("test/errores_resultado.txt", StandardCharsets.UTF_8)) {
 
             Symbol token = lexer.next_token();
 

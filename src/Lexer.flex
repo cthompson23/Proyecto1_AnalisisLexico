@@ -1,4 +1,12 @@
-/*Scanner: contiene las reglas léxicas del analizador. 
+/* Lexer.flex
+ * Objetivo: reconocer los tokens del lenguaje y reportar errores léxicos.
+ * Entradas: archivo fuente en UTF-8 (Reader recibido por el constructor).
+ * Salidas: tokens de tipo java_cup.runtime.Symbol (tipo de la clase sym,
+ *          lexema, línea y columna) mediante next_token(), y la lista
+ *          "errores" con los errores léxicos encontrados.
+ * Restricciones: cada token usado aquí debe estar declarado como terminal
+ *          en Parser.cup. Después de modificar este archivo hay que correr
+ *          generar.bat para regenerar Lexer.java.
  * Consiste de 3 partes:
  * 1. Código de usuario: imports
  * 2. Opciones y declaraciones: directivas, código Java auxiliar y macros
